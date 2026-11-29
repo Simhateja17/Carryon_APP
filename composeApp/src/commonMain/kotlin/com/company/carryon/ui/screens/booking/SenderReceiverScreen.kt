@@ -22,6 +22,7 @@ import com.company.carryon.ui.theme.*
 import com.company.carryon.i18n.LocalStrings
 import com.company.carryon.ui.components.ContactInfo
 import com.company.carryon.ui.components.ContactPickerButton
+import com.company.carryon.ui.components.dismissKeyboardOnTapOrScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.NotificationsNone
 
@@ -71,6 +72,7 @@ fun SenderReceiverScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .dismissKeyboardOnTapOrScroll()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = ScreenHorizontalPadding)
         ) {

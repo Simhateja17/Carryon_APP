@@ -54,6 +54,7 @@ import com.company.carryon.data.network.UserApi
 import com.company.carryon.data.network.currentTimeMillis
 import com.company.carryon.ui.components.ContactInfo
 import com.company.carryon.ui.components.ContactPickerButton
+import com.company.carryon.ui.components.dismissKeyboardOnTapOrScroll
 import com.company.carryon.ui.theme.PrimaryBlue
 import com.company.carryon.ui.theme.TextPrimary
 import com.company.carryon.ui.theme.TextSecondary
@@ -103,7 +104,6 @@ fun DetailsScreen(
         }
     }
 
-    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     Scaffold(
         modifier = Modifier.imePadding(),
         containerColor = Color.White,
@@ -188,7 +188,7 @@ fun DetailsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .pointerInput(Unit) { detectTapGestures { focusManager.clearFocus() } }
+                .dismissKeyboardOnTapOrScroll()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp)
         ) {
